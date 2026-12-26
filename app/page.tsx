@@ -1,13 +1,70 @@
 import CourseChat from './CourseChat.tsx';
-import {COURSES,TRACKS} from '../lib/catalog.ts';
+import CourseCatalog from './CourseCatalog.tsx';
+import RoadmapPlanner from './RoadmapPlanner.tsx';
+import { AdviserBridge } from './AdviserBridge.tsx';
+import { COURSES, TRACKS } from '../lib/catalog.ts';
 
-export default function Home(){
- return <main className="shell">
-  <header><a href="#top" className="brand"><span className="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 19 14-14M8 5h11v11"/></svg></span> PATHFINDER<span className="dot">.</span></a><a className="nav" href="#catalog">Explore courses</a><span className="demo">SDK DEMO</span></header>
-  <section className="hero" id="top"><div className="heroCopy"><p className="eyebrow">LEARN WITH DIRECTION</p><h1>Find your<br/>next <em>skill.</em></h1><p className="lead">Compare focused, practical courses. Ask the adviser for a personalized shortlist using your own connected AI account.</p><div className="actions"><a className="primary" href="#catalog">Browse catalog ↓</a><CourseChat/></div><p className="fine">No provider API key is stored by this demo.</p></div><div className="heroArt"><div className="orb"></div><div className="path p1"></div><div className="path p2"></div><div className="path p3"></div><div className="node n1">01<span>Explore</span></div><div className="node n2">02<span>Compare</span></div><div className="node n3">03<span>Choose</span></div><p className="artCaption">YOUR NEXT LEARNING PATH</p></div></section>
-  <section className="proof"><div><strong>6</strong><span>sample courses</span></div><div><strong>3</strong><span>learning tracks</span></div><div><strong>2</strong><span>read-only MCP tools</span></div><div><strong>0</strong><span>site-held provider keys</span></div></section>
-  <section id="catalog" className="catalog"><div className="sectionHeading"><div><p className="eyebrow">THE CATALOG</p><h2>Learning, made clear.</h2></div><p>Sample data for demonstration.<br/>Every price and duration is fictional.</p></div>{TRACKS.map(track=><section key={track} className="track"><h3>{track}</h3><div className="cards">{COURSES.filter(c=>c.track===track).map(c=><article className="card" key={c.id}><div className="cardTop"><span className="level">{c.level}</span><span className="price">${c.priceUsd}</span></div><h4>{c.title}</h4><p>{c.description}</p><div className="chips">{c.skills.map(s=><span key={s}>{s}</span>)}</div><footer>{c.weeks} weeks · {c.hours} learning hours</footer></article>)}</div></section>)}</section>
-  <aside className="how"><div><p className="eyebrow">HOW IT WORKS</p><h2>Real SDK. Public data.</h2></div><p>AI Connect connects the visitor's own AI account. The adviser reads structured course data through a same-origin MCP server. No enrollments, mutations, or real student data.</p></aside>
-  <footer className="bottom">Pathfinder • Independent integration demo, not affiliated with TensorPass.</footer>
- </main>
+export default function Home() {
+  return (
+    <AdviserBridge><main className="site" id="top">
+      <div className="frame">
+        <header className="siteHeader">
+          <a href="#top" aria-label="Pathfinder home" className="brand">
+            <span className="mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M4 18 12 4l8 14H4Z"/><path d="m9 18 3-6 3 6"/>
+              </svg>
+            </span>
+            <span>pathfinder<span className="brandDot">.</span></span>
+          </a>
+          <nav aria-label="Main navigation" className="nav">
+            <a href="#roadmap">Roadmap planner</a>
+            <a href="#catalog">Course catalog</a>
+            <a href="#how">How it works</a>
+          </nav>
+          <span className="demoBadge"><span aria-hidden="true"/> Independent SDK demo</span>
+        </header>
+
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="heroStory">
+            <div className="eyebrow"><span className="eyebrowLine"/> LEARNING, WITHOUT THE GUESSWORK</div>
+            <h1 id="hero-title">Make your<br className="desktopBreak"/> next move<br className="desktopBreak"/> <em>count.</em></h1>
+            <p className="heroLead">Build a learning roadmap around your goals, budget, and time. The planner computes prerequisites and totals; your AI can explain the results.</p>
+            <a className="primaryLink" href="#roadmap">Build my roadmap <span aria-hidden="true">↓</span></a>
+            <div className="heroMeta"><span>{COURSES.length} Sample courses</span><span>{TRACKS.length} Learning tracks</span></div>
+          </div>
+          <div className="adviser" aria-label="AI course adviser">
+            <div className="adviserDecor" aria-hidden="true">
+              <svg viewBox="0 0 420 200" preserveAspectRatio="xMidYMid slice"><defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#8ca2a0" opacity=".35"/></pattern></defs><rect width="420" height="200" fill="url(#dots)"/><g fill="none" stroke="#789389" opacity=".42"><circle cx="343" cy="26" r="86"/><circle cx="343" cy="26" r="112"/><circle cx="343" cy="26" r="138"/><circle cx="343" cy="26" r="164"/></g><path d="M343 26 255 103 282 147 159 182" fill="none" stroke="#e5b77d" strokeWidth="1.5" strokeDasharray="5 5"/><g fill="#e5b77d"><circle cx="343" cy="26" r="4"/><circle cx="255" cy="103" r="4"/><circle cx="282" cy="147" r="4"/><circle cx="159" cy="182" r="4"/></g></svg>
+            </div>
+            <div className="adviserTop"><span className="adviserIcon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5"/><circle cx="12" cy="12" r="6"/></svg></span><span className="powered">AI CONNECT / SDK</span></div>
+            <div className="adviserCopy">
+              <h2>Your AI.<br/>Your learning path.</h2>
+              <p>Connect a supported AI account to get an explanation grounded in this catalog and the roadmap tool.</p>
+            </div>
+            <div className="promptBox">
+              <span className="promptLabel">TRY A QUESTION</span>
+              <p>“Plan a beginner full-stack path for 8 hours a week and $200 total.”</p>
+              <span className="promptHint">Grounded in public course data through MCP.</span>
+            </div>
+            <div className="sdkAction"><CourseChat/></div>
+            <p className="adviserFine">The model runs on your connected account. No site-held provider key.</p>
+          </div>
+        </section>
+      </div>
+      <RoadmapPlanner/>
+      <CourseCatalog/>
+      <section id="how" className="how">
+        <div className="frame howInner">
+          <div className="howIntro"><p className="eyebrow"><span className="eyebrowLine"/> UNDER THE HOOD</p><h2>Real SDK.<br/>Real tools.</h2><p>Intentionally small, transparent, and read-only.</p></div>
+          <ol className="flow">
+            <li><span className="flowIndex">01</span><div><h3>Connect</h3><p>AI Connect lets you use a compatible AI Wallet or web account.</p></div></li>
+            <li><span className="flowIndex">02</span><div><h3>Search</h3><p>Three MCP tools search course data, read details and calculate a prerequisite-safe roadmap.</p></div></li>
+            <li><span className="flowIndex">03</span><div><h3>Compare</h3><p>Your model can use the same computed roadmap to explain the sequence, totals and constraints.</p></div></li>
+          </ol>
+        </div>
+      </section>
+      <footer className="siteFooter frame"><div><strong>pathfinder.</strong><p>Independent integration demo. Not affiliated with TensorPass.</p></div><a href="https://github.com/tensorpass/aiconnect">Explore AI Connect <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 19 14-14M8 5h11v11"/></svg></a></footer>
+    </main></AdviserBridge>
+  );
 }

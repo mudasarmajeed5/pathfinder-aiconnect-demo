@@ -4,6 +4,7 @@ import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/
 import { checkToolResult } from '@tensorpass/aiconnect/guards';
 import { z } from 'zod';
 import { TRACKS, LEVELS, searchCourses, getCourse } from '../../../lib/catalog.ts';
+import { GOALS, SKILL_LEVELS, ROADMAP_LIMITS, planRoadmap } from '../../../lib/roadmap.ts';
 import { chatPolicy } from '../../../lib/chatPolicy.ts';
 
 const annotations = {readOnlyHint:true, openWorldHint:false, destructiveHint:false};
@@ -25,6 +26,16 @@ function makeServer() {
     title:'Course details',description:'Read a fictional course by the id returned by search. An unknown id returns null.',
     inputSchema:{id:z.string().min(1).max(80)},annotations,
   },async ({id})=>checked(getCourse(id)));
+  server.registerTool('plan_roadmap',{
+    title:'Plan a learning roadmap',
+    description:'Calculate a deterministic prerequisite-safe course sequence from the fictional Pathfinder catalog, given current skill level, learning goal, whole hours per week and total budget in USD. A budget_shortfall result is a required path, not a feasible plan. Estimates are study pace, not actual dates.',
+    inputSchema:{
+      currentSkillLevel:z.enum(SKILL_LEVELS.map(level=>level.id)).describe('beginner: no assumed prior courses; web-basics: HTML/CSS/JavaScript; typescript-ready: those plus TypeScript and testing'),
+      goal:z.enum(GOALS.map(goal=>goal.id)).describe('full-stack, ai-apps, automation or defensive-security'),
+      hoursPerWeek:z.number().int().min(ROADMAP_LIMITS.minHours).max(ROADMAP_LIMITS.maxHours),
+      totalBudgetUsd:z.number().int().min(ROADMAP_LIMITS.minBudget).max(ROADMAP_LIMITS.maxBudget),
+    },annotations,
+  },async (args)=>checked(planRoadmap(args)));
   return server;
 }
 export async function POST(request:Request) {
